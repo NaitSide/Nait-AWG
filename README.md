@@ -35,6 +35,8 @@ curl -fsSL https://raw.githubusercontent.com/NaitSide/Nait-AWG/main/install.sh |
 
 Я хотел оставить оригинальный движок AmneziaWG и добавить к нему понятный веб-интерфейс. Так появился Nait-AWG.
 
+Полная установка включает AmneziaWG 3.1 на базе `amneziawg-go v3.1.20261116` с `amneziawg-tools v3.1.20260812`. [Образ и контрольные суммы](bundle/README.md).
+
 > **Публичная бета.** Я багов не нашёл, но они могут быть.
 
 ## Что есть в панели

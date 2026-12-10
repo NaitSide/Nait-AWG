@@ -37,6 +37,8 @@ I liked wg-easy: a simple, convenient panel where you could see your VPN clients
 
 I wanted to keep the original AmneziaWG engine and add a straightforward web interface. That's how Nait-AWG started.
 
+The full installer bundles AmneziaWG 3.1 with `amneziawg-go v3.1.20261116` and `amneziawg-tools v3.1.20260812`. [Image provenance and checksums](bundle/README.md).
+
 > **Public beta.** I haven't found any bugs, but there may still be some.
 
 ## What's in the panel

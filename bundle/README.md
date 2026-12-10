@@ -1,16 +1,17 @@
 # Docker-образ AmneziaWG
 
-`amneziawg-3.1.20260812-linux-amd64.tar.gz` — сохранённый чистый образ серверной установки AmneziaVPN для Linux amd64. Он получен через `docker image save`, не через `docker export` или `docker commit` работающего контейнера. В основе — официальный образ `amneziavpn/amneziawg-go`, дополненный серверным Dockerfile разработчиков Amnezia. Образ сохраняет штатные зависимости, но не writable layer запущенного сервера.
+`amneziawg-3.1.20261116-linux-amd64.tar.gz` — сохранённый чистый образ серверной установки AmneziaVPN для Linux amd64. Он получен через `docker image save`, не через `docker export` или `docker commit` работающего контейнера. В основе — официальный образ `amneziavpn/amneziawg-go`, дополненный серверным Dockerfile разработчиков Amnezia. Образ сохраняет штатные зависимости, но не writable layer запущенного сервера.
 
-Происхождение зафиксировано при проверке официальной установки 28.08.2026. Повторная проверка архива 06.10.2026 подтвердила SHA-256 архива, манифеста, конфигурации и всех 12 слоёв. Проверка 1399 записей слоёв не обнаружила серверный `awg0.conf`, `clientsTable`, файлы серверных ключей, `.env` или закрытые PEM/OpenSSH-ключи. Это не сканирование всех возможных уязвимостей образа.
+Образ сохранён после установки через AmneziaVPN Self-hosted 10.12.2026. Метаданные сборки указывают на OCI-индекс базового образа `sha256:e6ac67745f024e3e41a4897b8e72f090cd15c375e42c7e3e6f9c981e057edafd`, соответствующий тегу `amneziavpn/amneziawg-go:3.1.20261116`. Проверены контрольные суммы OCI-объектов и 1325 записей в 12 слоях Linux amd64. Файлы конфигурации и ключей ноды по известным именам не найдены.
 
 Параметры закреплены в `scripts/load-awg-image.sh`:
 
-- SHA-256 архива: `388448f1f24b62961101499f8111a89d0ecca928d7e1b551e3de8524f90fcbdd`.
-- OCI manifest: `sha256:946043ed2fd6bd730ad187a7bec96fa158eeb68e555e83896f7cdb33bbfbe8c5`.
-- Image config: `sha256:0215368efe8b9507b049f11943f26e132b20a09fa861c2e5a90fadd5854e7d64`.
+- SHA-256 архива: `88ac05ab847320a320da6400eec5be04fc51f2c0a69ec1c5867b595812e850ce`.
+- OCI index: `sha256:b06de2f653c5a5a4d1462dc87deb689629a10ab11a13128e4cddd3e238cf2689`.
+- OCI manifest для Linux amd64: `sha256:bb8e5a98f59520be9c1ee545d39c82e7f69856542035712d924f82ff76370deb`.
+- Image config: `sha256:c3e6afa054481ed30b04e5a6c17605fae615ce0f9d2756fc46e6c40986904241`.
 - `amneziawg-tools v3.1.20260812`; в бинарнике подтверждены параметры AWG 3.1. Эта версия совпала с последним опубликованным релизом tools на дату проверки.
-- Версионная строка Go-runtime: `0.0.20250522`. Она не обозначает версию протокола и не является подтверждением соответствия последнему коммиту Go-runtime.
+- `amneziawg-go v3.1.20261116` подтверждён по происхождению базового образа. Команда `amneziawg-go --version` выводит строку `0.0.20250522`.
 
 Архив загружается через `docker image load`. Локальный тег `amnezia-awg2:latest` используется только для проверки загруженного образа; контейнеры запускаются по проверенному immutable ID с `--pull=never`. При отсутствии или повреждении архива установка останавливается. Автоматического обращения к Docker Hub нет. При смене версии необходимо отдельно проверить новый образ и обновить архив, хеши и сведения о происхождении; подстановка другого файла под прежним именем недопустима.
 
@@ -18,4 +19,4 @@
 
 В комплект не входят серверные реквизиты, Receiver, Node.js или системные пакеты хоста. Ключи и конфигурацию каждой новой ноды создаёт текущий установщик Nait-AWG. Docker и недостающие системные утилиты устанавливаются из репозитория Ubuntu, как раньше; Node.js и библиотеки панели устанавливаются прежним способом.
 
-Источники: [серверный Dockerfile AmneziaVPN](https://github.com/amnezia-vpn/amnezia-client/blob/dev/client/server_scripts/awg/Dockerfile), [awg-tools v3.1.20260812](https://github.com/amnezia-vpn/amneziawg-tools/releases/tag/v3.1.20260812), [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go). Лицензии и сведения о сторонних компонентах: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Источники: [серверный Dockerfile AmneziaVPN](https://github.com/amnezia-vpn/amnezia-client/blob/dev/client/server_scripts/awg/Dockerfile), [awg-tools v3.1.20260812](https://github.com/amnezia-vpn/amneziawg-tools/releases/tag/v3.1.20260812), [релиз amneziawg-go v3.1.20261116](https://github.com/amnezia-vpn/amneziawg-go/releases/tag/v3.1.20261116), [образы Docker Hub](https://hub.docker.com/r/amneziavpn/amneziawg-go/tags). Лицензии и сведения о сторонних компонентах: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
